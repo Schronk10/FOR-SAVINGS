@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Savings Tracker</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+    .year-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    .month-block {
+        background: white;
+        margin-bottom: 25px;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .month-header {
+        font-weight: bold;
+        padding: 10px;
+        color: white;
+        text-align: center;
+        border-radius: 5px 5px 0 0;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+    }
+    th {
+        background: #eee;
+    }
+    .total-box {
+        margin-top: 10px;
+        text-align: right;
+        font-size: 16px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="year-title">2025 WEEKLY SAVINGS TRACKER</div>
+
+<script>
+    function calcTotal(month) {
+        let checkboxes = document.querySelectorAll('.' + month + ' input[type="checkbox"]');
+        let count = 0;
+        checkboxes.forEach(cb => {
+            if (cb.checked) count += 50;
+        });
+        document.getElementById(month + '-total').value = count;
+    }
+</script>
+
+<!-- Months List -->
+<script>
+const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+];
+const colors = [
+    "#2a4d8f","#c63d3d","#2e7d32","#283593","#6a1b9a","#0277bd",
+    "#f57c00","#455a64","#5d4037","#9e9d24","#00796b","#b71c1c"
+];
+const people = ["Erich","Zandro","Danilo","Reinard","Jonald"];
+</script>
+
+<div id="container"></div>
+
+<script>
+let html = "";
+months.forEach((month, i) => {
+    const className = month.toLowerCase();
+
+    html += `
+    <div class='month-block'>
+        <div class='month-header' style='background:${colors[i]}'>${month}</div>
+        <table class='${className}'>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Week 1</th>
+                    <th>Week 2</th>
+                    <th>Week 3</th>
+                    <th>Week 4</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+    people.forEach(person => {
+        html += `
+                <tr>
+                    <td>${person}</td>
+                    <td><input type='checkbox' onclick='calcTotal("${className}")'></td>
+                    <td><input type='checkbox' onclick='calcTotal("${className}")'></td>
+                    <td><input type='checkbox' onclick='calcTotal("${className}")'></td>
+                    <td><input type='checkbox' onclick='calcTotal("${className}")'></td>
+                </tr>`;
+    });
+
+    html += `
+            </tbody>
+        </table>
+        <div class='total-box'>Total Checked: <input id='${className}-total' type='number' value='0'></div>
+    </div>`;
+});
+
+document.getElementById('container').innerHTML = html;
+</script>
+
+</body>
+</html>
